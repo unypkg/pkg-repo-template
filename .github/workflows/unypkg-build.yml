@@ -24,6 +24,6 @@ jobs:
 
       - name: Run centralized package build
         run: |
-          chmod +x _unypkg/bin/uny-pkg-run
+          chmod +x _unypkg/bin/unypkg-build
           recipe="$(echo unypkg-*-build.sh)"
-          sudo -E _unypkg/bin/uny-pkg-run "$recipe"
+          sudo -E _unypkg/bin/unypkg-build "$recipe"
