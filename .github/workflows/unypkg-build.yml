@@ -26,4 +26,9 @@ jobs:
         run: |
           chmod +x _unypkg/bin/unypkg-build
           recipe="$(echo unypkg-*-build.sh)"
-          sudo -E _unypkg/bin/unypkg-build "$recipe"
+          sudo env \
+            UNY_AUTO_PAT="$UNY_AUTO_PAT" \
+            GH_TOKEN="$GH_TOKEN" \
+            UNY_TEST_MODE="$UNY_TEST_MODE" \
+            UNY_UNYPKG_REF="$UNY_UNYPKG_REF" \
+            _unypkg/bin/unypkg-build "$recipe"
