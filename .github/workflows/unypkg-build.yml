@@ -12,10 +12,10 @@ jobs:
   build-package:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Checkout unypkg (${{ env.UNY_UNYPKG_REF }})
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: unypkg/unypkg
           ref: ${{ env.UNY_UNYPKG_REF }}
