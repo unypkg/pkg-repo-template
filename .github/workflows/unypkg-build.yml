@@ -24,11 +24,22 @@ jobs:
 
       - name: Run centralized package build
         run: |
+          mkdir -p "$PWD/artifacts"
           chmod +x _unypkg/bin/unypkg-build
           recipe="$(echo unypkg-*-build.sh)"
           sudo env \
             UNY_AUTO_PAT="$UNY_AUTO_PAT" \
             GH_TOKEN="$GH_TOKEN" \
             UNY_TEST_MODE="$UNY_TEST_MODE" \
+            UNY_TEST_REPO="${UNY_TEST_REPO:-unypkg/base-test}" \
             UNY_UNYPKG_REF="$UNY_UNYPKG_REF" \
+            UNY_ARTIFACT_DIR="$PWD/artifacts" \
             _unypkg/bin/unypkg-build "$recipe"
+
+      - name: Upload package build outputs
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: pkg-build-outputs
+          path: artifacts/
+          if-no-files-found: ignore
